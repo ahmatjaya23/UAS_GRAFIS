@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Peluncuran Roket 3D</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <canvas id="rocketCanvas"></canvas>
+
+    <!-- HUD & Kontrol -->
+    <div id="gui">
+      <div class="panel">
+        <div class="panel-label">Status</div>
+        <div id="statusText">Siap Meluncur</div>
+        <div id="altText">Ketinggian: 0 m</div>
+        <div id="velText">Kecepatan: 0 m/s</div>
+        <div id="timeText">Waktu: 0 s</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">Kontrol</div>
+        <div style="display: flex; flex-direction: column; gap: 7px">
+          <button class="btn-launch" id="btnLaunch" onclick="launchRocket()">
+            LAUNCH
+          </button>
+          <button class="btn-reset" onclick="resetRocket()">↺ Reset</button>
+          <div class="slider-row">
+            <span class="slider-label">SPEED</span>
+            <input
+              type="range"
+              id="speedSlider"
+              min="1"
+              max="5"
+              value="2"
+              step="1"
+            />
+            <span class="slider-val" id="speedVal">2x</span>
+          </div>
+          <button class="btn-day" id="btnDay" onclick="toggleDay()">
+            ☀️ Mode Siang
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">Kamera</div>
+        <div class="help-text">
+          🖱 Drag → Putar kamera<br />
+          🔄 Scroll → Zoom in/out<br />
+          📡 Auto-follow saat launch
+        </div>
+      </div>
+
+      <!-- Eduaksi Panel -->
+      <div class="panel edu-panel">
+        <div class="panel-label">🎓 Edukasi Roket</div>
+        <div class="edu-content" id="eduContent">
+          <div class="edu-tip" id="eduTip">
+            Tekan LAUNCH untuk memulai simulasi peluncuran roket!
+          </div>
+          <div class="edu-fact" id="eduFact">
+            💡 Roket menggunakan prinsip hukum Newton ketiga: aksi-reaksi
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown overlay -->
+    <div id="countdown"></div>
+
+    <!-- Error message display -->
+    <div
+      id="errorMsg"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(255, 50, 50, 0.9);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-family: monospace;
+        display: none;
+        z-index: 9999;
+      "
+    ></div>
+
+    <!-- Library Three.js - Primary CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Fallback Three.js if primary fails -->
+    <script>
+      if (!window.THREE) {
+        var fallbackScript = document.createElement("script");
+        fallbackScript.src =
+          "https://cdn.jsdelivr.net/npm/three@r128/build/three.min.js";
+        document.head.appendChild(fallbackScript);
+      }
+    </script>
+
+    <!-- Logika utama simulasi -->
+    <script src="js/main.js"></script>
+
+    <!-- Error handler -->
+    <script>
+      window.addEventListener("error", function (e) {
+        var msg = document.getElementById("errorMsg");
+        if (msg) {
+          msg.textContent = "⚠️ Error: " + e.message;
+          msg.style.display = "block";
+        }
+        console.error("JavaScript Error:", e);
+      });
+
+      // Check if THREE.js loaded
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          if (!window.THREE) {
+            var msg = document.getElementById("errorMsg");
+            if (msg) {
+              msg.textContent =
+                "❌ Three.js library tidak ter-load. Periksa koneksi internet.";
+              msg.style.display = "block";
+            }
+          }
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
